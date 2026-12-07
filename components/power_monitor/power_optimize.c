@@ -1,5 +1,6 @@
 #include "power_optimize.h"
 #include "power_monitor.h"
+#include "pwm_control.h"
 
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
@@ -67,13 +68,11 @@ static void power_optimize_task(void *pvParameters) {
             
             float next_duty = duty_cycle + (direction*duty_step);
             next_duty = constrain_duty(next_duty);
-            /*
-            esp_err_t err = pwm_control_set_duty(next_duty);     // Currently unimplemented
+
+            esp_err_t err = pwm_control_set_duty(next_duty);
             if (err != ESP_OK) {
-                // Handle PWM failure
                 continue;
             }
-            */
 
             duty_cycle = next_duty; // Local duty-cycle state
             previous_power = data.power_w;
